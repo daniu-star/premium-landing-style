@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-style="rauno">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>premium-landing-style · 落地页技能</title>
+<meta name="description" content="Agent skill for editor-grade landing pages: 4 reverse-engineered design languages, zero-dependency motion runtime, text-density gate.">
+<style>
+  :root{--bg:#f3f3f1;--ink:#101114;--muted:#6b6f77;--line:rgba(16,17,20,.1);--card:#fff}
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{background:var(--bg);color:var(--ink);font:16px/1.65 "Inter","Noto Sans SC",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 28px}
+  header{padding:26px 0}
+  header .wrap{display:flex;align-items:center;justify-content:space-between}
+  .brand{font-weight:600;letter-spacing:-.01em}
+  .brand i{font-style:normal;color:var(--muted);font-weight:400;margin-left:8px;font-size:13px}
+  .mono{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;font-size:12px;color:var(--muted)}
+  .hero{padding:56px 0 24px}
+  h1{font-size:clamp(38px,6vw,68px);line-height:1.02;letter-spacing:-.035em;margin:0 0 18px;font-weight:600}
+  h1 em{font-style:normal;color:#8a8f99}
+  p.lead{max-width:52ch;color:#3f434b;margin:0 0 26px}
+  .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  a.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;text-decoration:none;font-size:14px;background:var(--ink);color:#fff;border:1px solid var(--ink)}
+  a.btn.ghost{background:transparent;color:var(--ink)}
+  a.btn:hover{transform:translateY(-1px)}
+  .shot{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card);box-shadow:0 24px 60px -30px rgba(16,17,20,.35)}
+  .shot img{display:block;width:100%;height:auto}
+  section{padding:44px 0}
+  h2{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:500;margin:0 0 18px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+  .cell{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+  .cell b{display:block;font-size:14px;margin-bottom:4px}
+  .cell span{color:var(--muted);font-size:13px}
+  pre{background:#101114;color:#e9eaee;padding:16px 18px;border-radius:12px;overflow:auto;font-size:13px;line-height:1.7}
+  footer{padding:36px 0 56px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);margin-top:28px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="brand">premium-landing-style<i>agent skill</i></div>
+  <div class="mono">v1 · MIT</div>
+</div></header>
+
+<div class="hero wrap">
+  <h1>把一句话变成<em>编辑级</em>落地页。</h1>
+  <p class="lead">四套从真实产品站逆向出的设计语言、零依赖动效运行时、一条文字密度硬门。输出是单文件 HTML。</p>
+  <div class="row">
+    <a class="btn" href="demo/">看演示页 →</a>
+    <a class="btn ghost" href="https://github.com/daniu-star/premium-landing-style">GitHub</a>
+    <span class="mono">node scripts/check-density.mjs index.html</span>
+  </div>
+</div>
+
+<div class="wrap"><div class="shot"><img src="preview.png" alt="rauno 风格演示页首屏" width="1200" height="750"></div></div>
+
+<section class="wrap">
+  <h2>Four languages</h2>
+  <div class="grid">
+    <div class="cell"><b>Raycast</b><span>近黑 · 精密 · 工程感 · 键帽</span></div>
+    <div class="cell"><b>Framer</b><span>纯黑 · 越界巨型字 · 单句主张</span></div>
+    <div class="cell"><b>Mercury</b><span>暖纸 · 编辑排版 · 手写批注</span></div>
+    <div class="cell"><b>Rauno</b><span>中性 · 微交互 · 手绘记号</span></div>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2>Install</h2>
+<pre>git clone https://github.com/daniu-star/premium-landing-style.git \
+  ~/.agents/skills/premium-landing-style</pre>
+</section>
+
+<footer class="wrap">MIT © 2026 Chen Junliang · 结构与排版可复制，素材与定制字体需自备。</footer>
+</body>
+</html>

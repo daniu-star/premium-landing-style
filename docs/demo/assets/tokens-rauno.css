@@ -1,0 +1,195 @@
+/* ============================================================
+   Style 4 · rauno — 中性微交互（浅灰纸面 + 墨黑字 + 12px 圆角）
+   逆向自 https://rauno.me/（2026-12-08）
+   首屏 52 词，靠排版与微交互撑住，不靠 3D 与渐变。
+   用法：<html data-style="rauno">，且必须配 assets/motion.js + micro.js
+   ============================================================ */
+
+[data-style="rauno"] {
+  --rauno-paper: #ededed;
+  --rauno-surface: #ffffff;
+  --rauno-surface-2: #f5f5f5;
+  --rauno-ink: #1a1a1a;
+  --rauno-ink-2: #4b4b4b;
+  --rauno-muted: #6b6b6b;
+  --rauno-line: #dcdcdc;
+  --rauno-line-strong: #c4c4c4;
+  --rauno-focus: #1a1a1a;
+
+  --rauno-radius: 12px;
+  --rauno-radius-lg: 18px;
+  --rauno-radius-pill: 999px;
+
+  --rauno-shadow: 0 1px 2px rgb(20 20 20 / 0.05), 0 8px 24px -12px rgb(20 20 20 / 0.12);
+  --rauno-shadow-hover: 0 2px 4px rgb(20 20 20 / 0.06), 0 16px 40px -16px rgb(20 20 20 / 0.18);
+
+  --rauno-font-sans: "Inter", "SF Pro Text", -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --rauno-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --rauno-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --rauno-dur: 0.22s;
+
+  --theme-surface-surface: var(--rauno-paper);
+  --theme-surface-surface-container: var(--rauno-surface);
+  --theme-surface-on-surface: var(--rauno-ink);
+  --theme-surface-on-surface-muted: var(--rauno-muted);
+  --theme-surface-outline: var(--rauno-line);
+  --theme-surface-accent: var(--rauno-ink);
+  --theme-surface-on-accent: var(--rauno-paper);
+}
+
+[data-style="rauno"] body {
+  background: var(--rauno-paper);
+  color: var(--rauno-ink);
+  font-family: var(--rauno-font-sans);
+  font-size: 14px;
+  line-height: 1.6;
+  letter-spacing: -0.006em;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* —— 字阶：小、紧、克制 ——
+   44 / 22 / 14 / 12，只有四级；h1 不超过 56px。 */
+[data-style="rauno"] h1 {
+  font-size: clamp(34px, 3.4vw, 44px);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  font-weight: 600;
+}
+[data-style="rauno"] h2 {
+  font-size: 22px;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  font-weight: 600;
+}
+[data-style="rauno"] h3 {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+}
+[data-style="rauno"] p {
+  font-size: 14px;
+  color: var(--rauno-ink-2);
+  max-width: 52ch;
+}
+[data-style="rauno"] .plm-eyebrow {
+  font-family: var(--rauno-font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--rauno-muted);
+}
+
+/* —— 卡片：一张白纸 + 一条发丝线，不要阴影堆叠 —— */
+[data-style="rauno"] .plm-card {
+  background: var(--rauno-surface);
+  border: 1px solid var(--rauno-line);
+  border-radius: var(--rauno-radius);
+  box-shadow: none;
+  padding: 20px;
+  transition:
+    border-color var(--rauno-dur) var(--rauno-ease),
+    box-shadow var(--rauno-dur) var(--rauno-ease),
+    transform var(--rauno-dur) var(--rauno-ease);
+}
+[data-style="rauno"] .plm-card:hover {
+  border-color: var(--rauno-line-strong);
+  box-shadow: var(--rauno-shadow);
+}
+
+/* —— 按钮：44px 高、墨黑实心、hover 只动 1px —— */
+[data-style="rauno"] .plm-btn,
+[data-style="rauno"] .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 18px;
+  border-radius: var(--rauno-radius-pill);
+  background: var(--rauno-ink);
+  color: var(--rauno-paper);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  border: 1px solid transparent;
+  transition:
+    transform var(--rauno-dur) var(--rauno-ease),
+    background-color var(--rauno-dur) var(--rauno-ease),
+    opacity var(--rauno-dur) var(--rauno-ease);
+}
+[data-style="rauno"] .plm-btn:hover,
+[data-style="rauno"] .btn:hover { transform: translateY(-1px); opacity: 0.92; }
+[data-style="rauno"] .plm-btn:active,
+[data-style="rauno"] .btn:active { transform: translateY(0); opacity: 1; }
+[data-style="rauno"] .plm-btn--ghost,
+[data-style="rauno"] .btn--ghost {
+  background: transparent;
+  color: var(--rauno-ink);
+  border-color: var(--rauno-line-strong);
+}
+
+/* —— 链接：下划线从 0 到 1，不要颜色变化 —— */
+[data-style="rauno"] .plm-link,
+[data-style="rauno"] a.plm-link {
+  color: var(--rauno-ink);
+  text-decoration: none;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size var(--rauno-dur) var(--rauno-ease);
+}
+[data-style="rauno"] .plm-link:hover { background-size: 100% 1px; }
+
+/* —— 输入：纸面 + 内阴影，focus 只换边框 —— */
+[data-style="rauno"] input,
+[data-style="rauno"] textarea {
+  width: 100%;
+  padding: 12px 14px;
+  font: inherit;
+  font-size: 14px;
+  color: var(--rauno-ink);
+  background: var(--rauno-surface);
+  border: 1px solid var(--rauno-line);
+  border-radius: 10px;
+  outline: none;
+  transition: border-color var(--rauno-dur) var(--rauno-ease), box-shadow var(--rauno-dur) var(--rauno-ease);
+}
+[data-style="rauno"] input:focus,
+[data-style="rauno"] textarea:focus {
+  border-color: var(--rauno-ink);
+  box-shadow: 0 0 0 3px rgb(26 26 26 / 0.08);
+}
+
+/* —— 导航：44px 高、细线分隔、当前项加粗 —— */
+[data-style="rauno"] .plm-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 44px;
+  padding: 0 4px;
+  border-radius: var(--rauno-radius-pill);
+  background: var(--rauno-surface);
+  border: 1px solid var(--rauno-line);
+  box-shadow: var(--rauno-shadow);
+}
+[data-style="rauno"] .plm-nav a {
+  padding: 8px 12px;
+  border-radius: var(--rauno-radius-pill);
+  font-size: 13px;
+  color: var(--rauno-ink-2);
+  text-decoration: none;
+  transition: background-color var(--rauno-dur) var(--rauno-ease), color var(--rauno-dur) var(--rauno-ease);
+}
+[data-style="rauno"] .plm-nav a:hover { background: var(--rauno-surface-2); color: var(--rauno-ink); }
+[data-style="rauno"] .plm-nav a[aria-current="page"] { color: var(--rauno-ink); font-weight: 600; }
+
+/* —— 分隔与留白：用 1px 线代替色块 —— */
+[data-style="rauno"] .plm-hr { height: 1px; background: var(--rauno-line); border: 0; }
+[data-style="rauno"] .plm-section { padding-block: clamp(64px, 9vw, 128px); }
+
+/* —— 动效降级：只保留透明度与 1px 位移 —— */
+@media (prefers-reduced-motion: reduce) {
+  [data-style="rauno"] * { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+  [data-style="rauno"] .plm-btn:hover { transform: none; }
+}
