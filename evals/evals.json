@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "updated": "2026-12-08",
+  "note": "契约型冒烟评测：检验技能产出的页面是否满足硬约束（文字预算 / 动效钩子 / 风格声明 / 禁词）。模型审美质量需另行用 subagent 生成后人工复核。",
+  "contract": {
+    "density": { "maxWords": 250, "maxCjk": 400, "maxCards": 3, "maxNav": 6, "maxCta": 4, "maxParaWords": 40, "maxParaCjk": 80 },
+    "require": ["<html lang=", "name=\"viewport\"", "data-style="],
+    "requireAny": ["data-plm-reveal", "data-plm-split", "data-plm-magnet", "data-plm-fade-at", "data-plm-pin", "data-plm-scrub", "data-plm-marquee", "data-plm-count"],
+    "forbidText": ["赋能", "一站式", "无缝衔接", "极致体验", "颠覆", "数字化转型", "领先的解决方案", "Lorem ipsum"],
+    "forbidHtml": ["<script src=\"http", "onclick=\"void(0)\""]
+  },
+  "evals": [
+    {
+      "id": "E1",
+      "prompt": "给一个开发者工具做落地页，风格像 Raycast：近黑底、键帽、动效强，文案要短。",
+      "expect": { "style": "raycast", "memoryPoint": "keycap", "bgMotion": true }
+    },
+    {
+      "id": "E2",
+      "prompt": "做一个独立设计师个人站，字越少越好，风格像 rauno.me，带背景动效。",
+      "expect": { "style": "rauno", "memoryPoint": "monogram", "bgMotion": true }
+    },
+    {
+      "id": "E3",
+      "prompt": "SaaS 首页，暖白编辑风，像 Mercury：衬线大标题、白色拼贴、少量手写批注。",
+      "expect": { "style": "mercury", "memoryPoint": "handwritten-note", "bgMotion": false }
+    },
+    {
+      "id": "E4",
+      "prompt": "纯黑大字的产品发布页，风格像 Framer：一个越出边界的巨型词，没有卡片墙。",
+      "expect": { "style": "framer", "memoryPoint": "oversize-word", "bgMotion": false }
+    }
+  ]
+}

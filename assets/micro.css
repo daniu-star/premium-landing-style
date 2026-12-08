@@ -1,0 +1,169 @@
+/*!
+ * premium-landing-style · micro.css
+ * 悬停标签 / 下拉插槽 / 指针聚光 / 光标标签态。与 motion.css 同源变量，可单独引入。
+ * 只碰 opacity / transform / filter，不碰布局，保证不触发重排。
+ */
+
+:root {
+  --plm-ease-out: cubic-bezier(.22, 1, .36, 1);
+  --plm-ease-soft: cubic-bezier(.4, 0, .2, 1);
+}
+
+/* ---------- 1. 悬停下浮标签 ---------- */
+.plm-label-ready { position: relative; }
+.plm-tag {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 10px);
+  z-index: 30;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  line-height: 1.2;
+  letter-spacing: .01em;
+  color: #f4f6fa;
+  background: rgba(16, 18, 24, .82);
+  border: 1px solid rgba(255, 255, 255, .14);
+  box-shadow: 0 10px 30px -12px rgba(0, 0, 0, .8);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  backdrop-filter: blur(14px) saturate(1.2);
+  opacity: 0;
+  transform: translateY(6px) scale(.97);
+  transform-origin: 0 100%;
+  pointer-events: none;
+  transition: opacity .26s var(--plm-ease-soft), transform .34s var(--plm-ease-out);
+}
+.plm-tag::after {
+  content: "";
+  position: absolute;
+  left: 14px;
+  top: 100%;
+  width: 8px;
+  height: 8px;
+  margin-top: -4px;
+  background: inherit;
+  border-right: 1px solid rgba(255, 255, 255, .14);
+  border-bottom: 1px solid rgba(255, 255, 255, .14);
+  transform: rotate(45deg);
+}
+.is-hover > .plm-tag,
+.plm-label-ready:hover > .plm-tag,
+.plm-label-ready:focus-within > .plm-tag {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* ---------- 2. 下拉 / 折叠插槽 ---------- */
+[data-plm-menu] { position: relative; }
+.plm-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 40;
+  min-width: 232px;
+  padding: 8px;
+  border-radius: 14px;
+  background: rgba(14, 16, 22, .88);
+  border: 1px solid rgba(255, 255, 255, .12);
+  box-shadow: 0 26px 60px -24px rgba(0, 0, 0, .9), inset 0 1px 0 rgba(255, 255, 255, .08);
+  -webkit-backdrop-filter: blur(18px) saturate(1.25);
+  backdrop-filter: blur(18px) saturate(1.25);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px) scale(.985);
+  transform-origin: 12px 0;
+  pointer-events: none;
+  transition: opacity .22s var(--plm-ease-soft), transform .28s var(--plm-ease-out),
+              visibility 0s linear .28s;
+}
+[data-plm-menu].is-open > .plm-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+  transition: opacity .18s var(--plm-ease-soft), transform .26s var(--plm-ease-out),
+              visibility 0s linear 0s;
+}
+.plm-menu__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 9px 10px;
+  border-radius: 9px;
+  font-size: 13px;
+  color: rgba(244, 246, 250, .9);
+  transition: background-color .16s linear, color .16s linear;
+}
+.plm-menu__item:hover,
+.plm-menu__item:focus-visible {
+  background: rgba(255, 255, 255, .07);
+  color: #fff;
+  outline: none;
+}
+.plm-menu__hint { font-size: 11px; color: rgba(244, 246, 250, .45); }
+
+/* ---------- 3. 指针聚光 ---------- */
+[data-plm-spotlight] {
+  position: relative;
+  isolation: isolate;
+  transition: border-color .3s var(--plm-ease-soft), box-shadow .3s var(--plm-ease-soft);
+}
+[data-plm-spotlight]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  background: radial-gradient(240px 220px at var(--sx, 50%) var(--sy, 50%),
+              rgba(255, 255, 255, .10), rgba(255, 255, 255, .04) 38%, transparent 62%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .3s var(--plm-ease-soft);
+}
+[data-plm-spotlight].is-lit::after { opacity: 1; }
+[data-plm-spotlight] > * { position: relative; z-index: 2; }
+[data-plm-spotlight].is-lit {
+  border-color: rgba(255, 255, 255, .22);
+  box-shadow: 0 18px 50px -30px rgba(0, 0, 0, .9), inset 0 0 0 1px rgba(255, 255, 255, .06);
+}
+
+/* ---------- 4. 光标：标签态与可点击态 ---------- */
+.plm-cursor__label {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 2147483647;
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 11px;
+  letter-spacing: .02em;
+  white-space: nowrap;
+  color: #0b0b0f;
+  background: #f2f4f8;
+  box-shadow: 0 6px 18px -8px rgba(0, 0, 0, .7);
+  opacity: 0;
+  transform: translate3d(-50%, calc(-100% - 14px), 0) scale(.94);
+  transform-origin: 50% 100%;
+  pointer-events: none;
+  transition: opacity .18s var(--plm-ease-soft), transform .22s var(--plm-ease-out);
+}
+.plm-has-cursor.is-label .plm-cursor__label { opacity: 1; transform: translate3d(-50%, calc(-100% - 18px), 0) scale(1); }
+.plm-has-cursor.is-link .plm-cursor__ring { opacity: .9; }
+.plm-has-cursor.is-label .plm-cursor__dot { opacity: 0; }
+
+/* ---------- 5. 降级 ---------- */
+@media (hover: none), (pointer: coarse) {
+  .plm-tag { display: none; }
+  .plm-menu { display: none; }
+  [data-plm-spotlight]::after { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .plm-tag, .plm-menu, [data-plm-spotlight]::after, .plm-cursor__label { transition-duration: .01ms; }
+  .plm-menu { transform: none; }
+}

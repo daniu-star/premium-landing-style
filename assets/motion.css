@@ -1,0 +1,186 @@
+/*!
+ * premium-landing-style · motion.css
+ * 动效运行时配套基础样式。与 motion.js 成对使用。
+ * 颜色/字体/圆角全部走各风格的 tokens-*.css，这里只管"动"。
+ */
+
+/* ---------- 入场 ---------- */
+[data-plm-reveal],
+[data-plm-split] {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition:
+    opacity .62s cubic-bezier(.22, 1, .36, 1),
+    transform .82s cubic-bezier(.22, 1, .36, 1);
+  will-change: opacity, transform;
+}
+[data-plm-split] { transform: none; }
+[data-plm-reveal].plm-in,
+[data-plm-split].plm-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* 逐字：父级已显示，子级按 --i 错峰 */
+[data-plm-split] .plm-ch {
+  display: inline-block;
+  opacity: 0;
+  transform: translate3d(0, .42em, 0) rotate(1.5deg);
+  transition:
+    opacity .5s cubic-bezier(.22, 1, .36, 1) calc(var(--i) * 26ms),
+    transform .72s cubic-bezier(.22, 1, .36, 1) calc(var(--i) * 26ms);
+  will-change: opacity, transform;
+}
+[data-plm-split].plm-in .plm-ch {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- 视差 / pin ---------- */
+[data-plm-parallax] { will-change: transform; }
+
+[data-plm-pin] {
+  position: relative;
+  height: 320vh;              /* 320vh ≈ 3 屏滚动距离跑 4 个 panel */
+}
+[data-plm-pin] > .plm-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: grid;
+  place-items: center;
+  overflow: clip;
+}
+[data-plm-pin] .plm-panel {
+  grid-area: 1 / 1;
+  opacity: 0;
+  will-change: opacity, transform;
+}
+
+/* ---------- 磁吸 / 倾斜 ---------- */
+[data-plm-magnet] {
+  will-change: transform;
+  transition: transform .22s cubic-bezier(.22, 1, .36, 1);
+}
+[data-plm-tilt] {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+/* 光斑：跟随 --mx/--my */
+[data-plm-tilt]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .3s ease;
+  background: radial-gradient(
+    360px 260px at var(--mx, 50%) var(--my, 50%),
+    rgba(255, 255, 255, .14),
+    transparent 68%
+  );
+}
+[data-plm-tilt]:hover::after { opacity: 1; }
+
+/* ---------- 跑马灯 ---------- */
+[data-plm-marquee] {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+[data-plm-marquee] [data-plm-marquee-track] {
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+  width: max-content;
+  will-change: transform;
+}
+
+/* ---------- 自定义光标 ---------- */
+.plm-has-cursor,
+.plm-has-cursor * { cursor: none !important; }
+
+[data-plm-cursor] {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .3s ease;
+}
+[data-plm-cursor].is-on { opacity: 1; }
+
+.plm-cursor__dot,
+.plm-cursor__ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  will-change: transform;
+}
+.plm-cursor__dot {
+  width: 6px;
+  height: 6px;
+  background: currentColor;
+  transition: width .18s ease, height .18s ease, opacity .18s ease;
+}
+.plm-cursor__ring {
+  width: 34px;
+  height: 34px;
+  border: 1px solid currentColor;
+  opacity: .45;
+  transition: width .26s cubic-bezier(.22, 1, .36, 1), height .26s cubic-bezier(.22, 1, .36, 1), opacity .2s ease;
+}
+[data-plm-cursor].is-link .plm-cursor__ring {
+  width: 54px;
+  height: 54px;
+  opacity: .85;
+}
+[data-plm-cursor].is-link .plm-cursor__dot { opacity: 0; }
+[data-plm-cursor].is-down .plm-cursor__ring { width: 26px; height: 26px; opacity: 1; }
+
+/* ---------- 视频 scrub ---------- */
+.plm-scrub { position: relative; overflow: hidden; background: #0b0b0f; }
+video[data-plm-scrub] {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+/* ---------- WebGL 粒子（可选模块 .particles.js） ---------- */
+canvas[data-plm-particles] {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+/* 无 WebGL 时的静态兜底：让画面仍然有光，而不是一块死黑 */
+canvas[data-plm-particles].plm-no-webgl {
+  background:
+    radial-gradient(42% 60% at 22% 28%, rgba(93, 132, 255, .32), transparent 70%),
+    radial-gradient(38% 50% at 76% 60%, rgba(196, 169, 255, .26), transparent 72%),
+    radial-gradient(62% 80% at 50% 100%, rgba(93, 132, 255, .16), transparent 70%);
+}
+
+/* ---------- 降级 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  [data-plm-reveal],
+  [data-plm-split],
+  [data-plm-split] .plm-ch {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  [data-plm-parallax],
+  [data-plm-magnet],
+  [data-plm-tilt] { transform: none !important; }
+  [data-plm-pin] { height: auto; }
+  [data-plm-pin] > .plm-sticky { position: static; height: auto; }
+  [data-plm-pin] .plm-panel { opacity: 1; transform: none; }
+  video[data-plm-scrub] { transform: none !important; }
+}

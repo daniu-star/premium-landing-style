@@ -1,0 +1,156 @@
+/* Mercury 式编辑型金融科技 —— 三层令牌体系
+   取值来自 2026-12-07 对 mercury.com 的实测 CSS 变量与计算样式 */
+
+:root {
+  /* ===== 第 1 层：原始色阶（只在这里写 hex） ===== */
+  --color-neutral-base-0: #ffffff;
+  --color-neutral-base-50: #fbfcfd;
+  --color-neutral-base-100: #f5f4fd;
+  --color-neutral-base-150: #f2f2f7;
+  --color-neutral-base-200: #dddde5;
+  --color-neutral-base-300: #c9c9d4;
+  --color-neutral-base-500: #9d9da8;
+  --color-neutral-base-600: #70707d;
+  --color-neutral-base-800: #363644;
+  --color-neutral-base-900: #24242f;
+
+  --color-purple-magic-200: #cdddff;
+  --color-purple-magic-300: #b4c9f8;
+  --color-purple-magic-400: #9cb4e8;
+  --color-purple-magic-600: #5266eb;
+  --color-purple-magic-600-alpha-3: #5266eb1a;
+  --color-purple-magic-600-alpha-4: #5266eb33;
+  --color-purple-magic-700: #4154d6;
+  --color-purple-magic-800: #3242b8;
+
+  --color-red-magic-600: #d03275;
+  --color-red-magic-400: #fc92b4;
+
+  /* ===== 第 2 层：语义别名（组件只许用这一层） ===== */
+  --surface-default: var(--color-neutral-base-50);
+  --surface-elevated: var(--color-neutral-base-0);
+  --surface-secondary: var(--color-neutral-base-100);
+  --surface-muted: var(--color-neutral-base-150);
+  --surface-primary: var(--color-purple-magic-600);
+  --surface-primary-hover: var(--color-purple-magic-700);
+  --surface-emphasized: var(--color-purple-magic-600-alpha-3);
+  --surface-frosted: #ffffffb3;
+
+  --text-default: var(--color-neutral-base-800);
+  --text-subdued: var(--color-neutral-base-600);
+  --text-emphasized: var(--color-neutral-base-900);
+  --text-on-primary: var(--color-neutral-base-0);
+  --text-error: var(--color-red-magic-600);
+
+  --border-subdued: var(--color-neutral-base-200);
+  --border-default: var(--color-neutral-base-300);
+  --border-emphasized: var(--color-neutral-base-800);
+  --border-frosted: #ffffff66;
+
+  /* ===== 字阶（14 级，不要临时造） ===== */
+  --text-xxs: .625rem; --text-xs: .75rem;  --text-sm: .875rem; --text-base: 1rem;
+  --text-md: 1.125rem; --text-lg: 1.313rem; --text-xl: 1.5rem;  --text-2xl: 1.75rem;
+  --text-3xl: 2rem;    --text-4xl: 2.25rem; --text-5xl: 2.625rem; --text-6xl: 3rem;
+  --text-7xl: 3.438rem;
+
+  /* ===== 圆角 7 档 ===== */
+  --radius-sm: .25rem; --radius-md: .375rem; --radius-lg: .5rem; --radius-xl: .75rem;
+  --radius-2xl: 1rem; --radius-3xl: 1.5rem; --radius-4xl: 2rem; --radius-pill: 999px;
+
+  /* ===== 字族（括号内为免费替代） ===== */
+  --font-display: "tiemposHeadline", "Newsreader", "Source Serif 4", Georgia, serif; /* 衬线，仅主张句 */
+  --font-sans-display: "arcadiaDisplay", "Inter Display", "Söhne", "Geist", Inter, sans-serif;
+  --font-sans: "arcadia", "Inter", "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* 光学字重（静态字体用 font-variation-settings 模拟） */
+  --w-read: 420;   /* 正文/按钮 */
+  --w-head: 480;   /* 标题 */
+  --w-quiet: 360;  /* 大段说明 */
+
+  /* ===== 缓动库 ===== */
+  --ease-in: cubic-bezier(.4, 0, 1, 1);
+  --ease-out: cubic-bezier(0, 0, .2, 1);
+  --ease-in-out: cubic-bezier(.4, 0, .2, 1);
+  --ease-editorial: cubic-bezier(.65, .05, .36, 1);
+  --ease-reveal: cubic-bezier(.22, 1, .36, 1);
+  --ease-theme: cubic-bezier(0, 0, .6, 1);
+}
+
+/* 基础 */
+.mc-page {
+  background: var(--surface-default);
+  color: var(--text-default);
+  font: 400 var(--text-base)/1.5 var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  transition: background 400ms var(--ease-theme), color 400ms var(--ease-theme);
+}
+
+/* 排版 */
+.mc-h1 { font-family: var(--font-sans-display); font-weight: var(--w-head); font-size: clamp(30px, 4.2vw, 49px); line-height: 1.1; text-wrap: pretty; }
+.mc-h2 { font-family: var(--font-sans-display); font-weight: var(--w-head); font-size: clamp(26px, 3vw, 42px); line-height: 1.15; letter-spacing: .01em; }
+.mc-serif { font-family: var(--font-display); font-weight: 400; letter-spacing: 0; }
+.mc-serif em { font-style: italic; }
+.mc-body { font-weight: var(--w-quiet); font-size: var(--text-base); line-height: 1.5; color: var(--text-subdued); max-width: 68ch; }
+.mc-body-tight { font-weight: var(--w-read); font-size: var(--text-sm); line-height: 1; letter-spacing: .005em; }
+.mc-mono { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--text-subdued); }
+
+/* 按钮 */
+.mc-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  padding: 14px 22px; border-radius: var(--radius-pill);
+  background: var(--surface-primary); color: var(--text-on-primary);
+  font: var(--w-read) var(--text-sm)/1 var(--font-sans); letter-spacing: .005em;
+  border: 1px solid transparent; transition: background 200ms var(--ease-out);
+}
+.mc-btn:hover { background: var(--surface-primary-hover); }
+.mc-btn--ghost { background: var(--surface-elevated); color: var(--text-default); border-color: var(--border-subdued); }
+.mc-btn--ghost:hover { background: var(--surface-muted); }
+
+/* 输入 */
+.mc-input {
+  width: 100%; padding: 14px 16px; border-radius: var(--radius-xl);
+  background: var(--surface-elevated); color: var(--text-default);
+  border: 1px solid var(--border-subdued);
+  font: var(--w-read) var(--text-sm)/1.2 var(--font-sans);
+}
+.mc-input:focus-visible { outline: 2px solid var(--border-focus, var(--surface-primary)); outline-offset: 2px; }
+
+/* 卡片：不加阴影 */
+.mc-card {
+  background: var(--surface-elevated); border: 1px solid var(--border-subdued);
+  border-radius: var(--radius-2xl); padding: clamp(20px, 2.4vw, 32px);
+}
+.mc-card--emph { background: var(--surface-emphasized); border-color: transparent; }
+
+/* 首屏（视频 + 居中编辑排版） */
+.mc-hero {
+  position: relative; min-height: 100vh; display: grid; place-items: center;
+  overflow: clip; padding: clamp(96px, 12vh, 180px) 20px;
+}
+.mc-hero__media { position: absolute; inset: 0; }
+.mc-hero__media video,
+.mc-hero__media img { width: 100%; height: 100%; object-fit: cover; }
+.mc-hero__veil {
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, #24242f1f 0%, #24242f4d 55%, #24242fcc 100%);
+}
+.mc-hero__inner { position: relative; z-index: 1; text-align: center; max-width: 820px; display: grid; gap: 22px; }
+.mc-hero__inner .mc-h1 { color: #ededf3; }
+.mc-hero__inner .mc-body { color: #ededf3cc; margin-inline: auto; }
+
+/* 底部合规条 */
+.mc-disclaimer {
+  display: block; max-width: 1120px; margin: 0 auto; padding: 14px 18px;
+  background: #24242fe6; color: #ffffffb3; border-radius: var(--radius-2xl);
+  font: 400 var(--text-xs)/1.5 var(--font-sans);
+}
+
+/* 入场 */
+.mc-reveal { opacity: 0; transform: translateY(14px); transition: opacity 360ms var(--ease-reveal), transform 360ms var(--ease-reveal); }
+.mc-reveal.is-in { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .mc-reveal { opacity: 1; transform: none; transition: none; }
+  .mc-hero__media video { display: none; }
+}
